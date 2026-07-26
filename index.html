@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invitations — Retrait de deuil</title>
+<style>
+  :root{
+    --navy-deep:#0b1830; --navy:#132544;
+    --gold:#c9a24b; --gold-soft:#e8cf8a;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; min-height:100vh;
+    background: radial-gradient(ellipse at center, var(--navy) 0%, var(--navy-deep) 70%, #060d1c 100%);
+    font-family: Georgia, 'Palatino Linotype', serif;
+    color: var(--gold-soft);
+    display:flex; flex-direction:column; align-items:center;
+    padding: 40px 16px 60px;
+  }
+  h1{ font-size:22px; letter-spacing:.08em; color: var(--gold); margin-bottom:4px; text-align:center;}
+  .sub{ font-size:13px; opacity:.7; margin-bottom:36px; text-align:center;}
+  .group{ width:100%; max-width:640px; margin-bottom:34px; }
+  .group h2{
+    font-size:13px; text-transform:uppercase; letter-spacing:.15em;
+    color: var(--gold); border-bottom:1px solid rgba(201,162,75,.3);
+    padding-bottom:8px; margin-bottom:14px; font-weight:normal;
+  }
+  .grid{ display:grid; grid-template-columns: repeat(auto-fill, minmax(130px,1fr)); gap:10px; }
+  a.card{
+    display:block; text-align:center; padding:14px 8px;
+    border:1px solid rgba(201,162,75,.35); border-radius:6px;
+    color: var(--gold-soft); text-decoration:none; font-size:14px;
+    background: rgba(255,255,255,.02);
+    transition: all .2s ease;
+  }
+  a.card:hover{ background: var(--gold); color: var(--navy-deep); }
+</style>
+</head>
+<body>
+  <h1>Cérémonie de retrait de deuil</h1>
+  <div class="sub">feu SOUZA Guillaume Jean-Jacques — invitations individuelles</div>
+
+  <div class="group">
+    <h2>Délices partagés (18 invités)</h2>
+    <div class="grid" id="gridA"></div>
+  </div>
+
+  <div class="group">
+    <h2>Retrait de deuil (8 invités)</h2>
+    <div class="grid" id="gridB"></div>
+  </div>
+
+<script>
+  const gridA = document.getElementById('gridA');
+  for(let i=1;i<=18;i++){
+    const n = String(i).padStart(2,'0');
+    gridA.innerHTML += `<a class="card" href="invitation_A${n}.html">Invité ${n}</a>`;
+  }
+  const gridB = document.getElementById('gridB');
+  for(let i=1;i<=8;i++){
+    const n = String(i).padStart(2,'0');
+    gridB.innerHTML += `<a class="card" href="invitation_B${n}.html">Invité ${n}</a>`;
+  }
+</script>
+</body>
+</html>
